@@ -2,6 +2,7 @@ import { Agent } from '@mastra/core/agent';
 import { evaluateResultTool } from '../tools/evaluateResultTool';
 import { extractLearningsTool } from '../tools/extractLearningsTool';
 import { webSearchTool } from '../tools/webSearchTool';
+import { resolveModelId } from '../config/modelConfig';
 
 export const researchAgent = new Agent({
   id: 'research-agent',
@@ -40,7 +41,7 @@ export const researchAgent = new Agent({
 
   Use all the tools available to you systematically and stop after the follow-up phase.
   `,
-  model: process.env.MODEL || 'openai/gpt-4o',
+  model: resolveModelId('openai/gpt-4o'),
   tools: {
     webSearchTool,
     evaluateResultTool,

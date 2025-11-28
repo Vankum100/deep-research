@@ -1,4 +1,5 @@
 import { Agent } from '@mastra/core/agent';
+import { resolveModelId } from '../config/modelConfig';
 export const evaluationAgent = new Agent({
   id: 'evaluation-agent',
   name: 'Evaluation Agent',
@@ -24,5 +25,5 @@ export const evaluationAgent = new Agent({
   - isRelevant: boolean indicating if the result is relevant
   - reason: brief explanation of your decision
   `,
-  model: process.env.MODEL || 'openai/gpt-4.1',
+  model: resolveModelId('openai/gpt-4.1'),
 });
